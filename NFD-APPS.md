@@ -14,14 +14,14 @@ Stand: Dezember 2026
 | NFD Mail | NFD-Mail | `com.xaytag.mail` | einzige App mit Internet, eigenes Paket `com.xaytag.mail`, Schlüssel-Alias `nfdmail` |
 | NFD Calendar | NFD-Calendar | `com.xaytag.calendar` | Jahr, Monat, Tag, Liste, Aufgaben, Wochenzeiten |
 
-Geplant: NFD Phone (Telefon und Kontakte in einem), Uhr, Taschenrechner, ein Sync-Punkt für alle Apps mit Abgleich.
+Geplant: NFD Phone (Telefon und Kontakte in einem), Uhr, Taschenrechner, Abgleich (siehe 7).
 
 ## 2. Grundsätze
 
 - Läuft auf GrapheneOS ohne Einschränkung, keine Google-Dienste, kein Firebase, keine Play Services.
 - Jede App hat ein eigenes öffentliches Repo und kommt über Obtainium.
 - Funktioniert vollständig ohne Server und ohne Konto. Abgleich ist immer nur ein Zusatz.
-- Internet nur, wenn die App ohne es keinen Sinn ergibt. Sonst fehlt die Berechtigung ganz, und in den Einstellungen steht „No internet, no Google services.“
+- Internet nur für Mail und für den Abgleich mit dem eigenen Server. Sonst fehlt die Berechtigung ganz, und in den Einstellungen steht „No internet, no Google services.“
 - Berechtigungen erst fragen, wenn man die Funktion benutzt. Ein Nein darf nichts kaputt machen.
 - Oberfläche auf Englisch, einfache Wörter, keine Fachbegriffe. Code-Kommentare auf Deutsch.
 - Die App muss schnell bleiben. Vor jedem Release mit vielen Einträgen messen.
@@ -88,6 +88,7 @@ Geplant: NFD Phone (Telefon und Kontakte in einem), Uhr, Taschenrechner, ein Syn
 - Datenbank erweitern: Version erhöhen, Spalte mit Standardwert, und einen Test mit der alten Datenbank schreiben.
 - **Sicherung:** Der Nutzer wählt einen Ordner. Gesichert wird beim Verlassen der App, wenn sich etwas geändert hat. Das Format ist offen und ohne die App lesbar (Markdown, `.ics`, `.vcf`). Bei Tagesdateien bleiben die letzten 14.
 - Wiederherstellen fügt hinzu und überschreibt nie Neueres.
+- **Abgleich (geplant):** ein Docker-Container für alle Apps, auf dem eigenen Server. Eingerichtet wird er **in jeder App einzeln** (Server, Anmeldung, an oder aus), es gibt keine eigene Sync-App. Ziel: private Sicherung, mehrere Geräte, Zugriff von überall. Betrifft Notes, Calendar und Phone. Ohne eingetragenen Server baut die App keine Verbindung auf.
 - Zeiten im Kalender sind Ortszeit: 14 Uhr bleibt 14 Uhr.
 
 ## 8. Sperren
