@@ -14,6 +14,7 @@ Stand: Dezember 2026
 | NFD Mail | NFD-Mail | `com.xaytag.mail` | einzige App mit Internet, eigenes Paket `com.xaytag.mail`, Schlüssel-Alias `nfdmail` |
 | NFD Calendar | NFD-Calendar | `com.xaytag.calendar` | Jahr, Monat, Tag, Liste, Aufgaben, Wochenzeiten |
 | NFD Phone | NFD-Phone | `com.xaytag.phone` | Telefon und Kontakte, eigener Anrufbildschirm, Kontakte bleiben im Speicher von Android |
+| NFD Messages | NFD-Messages | `com.xaytag.messages` | SMS und MMS, Codes und Firmen getrennt, Nachrichten bleiben im Speicher von Android |
 
 Geplant: Uhr, Taschenrechner, Abgleich (siehe 7).
 
@@ -89,7 +90,7 @@ Geplant: Uhr, Taschenrechner, Abgleich (siehe 7).
 - Datenbank erweitern: Version erhöhen, Spalte mit Standardwert, und einen Test mit der alten Datenbank schreiben.
 - **Sicherung:** Der Nutzer wählt einen Ordner. Gesichert wird beim Verlassen der App, wenn sich etwas geändert hat. Das Format ist offen und ohne die App lesbar (Markdown, `.ics`, `.vcf`). Bei Tagesdateien bleiben die letzten 14.
 - Wiederherstellen fügt hinzu und überschreibt nie Neueres.
-- **Abgleich (geplant):** ein Docker-Container für alle Apps, auf dem eigenen Server. Eingerichtet wird er **in jeder App einzeln** (Server, Anmeldung, an oder aus), es gibt keine eigene Sync-App. Ziel: private Sicherung, mehrere Geräte, Zugriff von überall. Betrifft Notes, Calendar und Phone. Ohne eingetragenen Server baut die App keine Verbindung auf.
+- **Abgleich (geplant):** ein Docker-Container für alle Apps, auf dem eigenen Server. Eingerichtet wird er **in jeder App einzeln** (Server, Anmeldung, an oder aus), es gibt keine eigene Sync-App. Ziel: private Sicherung, mehrere Geräte, Zugriff von überall. Betrifft Notes, Calendar, Phone und Messages. Ohne eingetragenen Server baut die App keine Verbindung auf.
 - Zeiten im Kalender sind Ortszeit: 14 Uhr bleibt 14 Uhr.
 
 ## 8. Sperren
@@ -113,6 +114,9 @@ Geplant: Uhr, Taschenrechner, Abgleich (siehe 7).
 - Nur eine Activity: `AppActivity`. Ausnahme ist der Anrufbildschirm in NFD Phone, weil er über dem Sperrbildschirm liegt und nicht von außen startbar sein darf.
 - Was etwas auslöst (anrufen, löschen), geht nie über die von außen erreichbare `AppActivity`, sondern über einen nicht exportierten Empfänger.
 - Kommt in einer Liste oben etwas dazu, muss sie mitscrollen, wenn man oben steht. `LazyColumn` tut das von selbst nicht.
+- Gesperrte Nummern stehen in der Sperrliste von Android (`BlockedNumberContract`). Phone und Messages benutzen dieselbe.
+- Eine Nachrichten-App muss `READ_CELL_BROADCASTS` anfordern, sonst hält Android 15 sie für unvollständig.
+- Die Zusammenfassung einer Meldungsgruppe erst mit der letzten Meldung löschen, sonst verschwinden alle anderen mit.
 - Tempo: Zahlen und viele kleine Texte zeichnen statt einzeln setzen. Teures im Hintergrund rechnen. Nachbarseiten erst nach dem Start vorbereiten.
 
 **Bausteine in diesem Repo, unverändert übernehmen**
