@@ -65,6 +65,7 @@ Geplant: Uhr, Taschenrechner, Abgleich (siehe 7).
 - **Papierkorb**, leert sich nach 30 Tagen, einstellbar.
 - **Zurück-Taste** führt immer einen Schritt zurück: erst Auswahl, dann Unterseite, dann App. Halb Eingegebenes geht nie still verloren.
 - **Gesten** sind Abkürzungen. Alles muss auch ohne sie erreichbar sein.
+- **Bild oder Video groß:** nach unten wischen schließt, das Bild folgt dabei dem Finger. Zwei Finger und Doppeltippen vergrößern, auch bei Videos. Seitlich wischen blättert. Vergrößert verschiebt ein Finger nur. Dafür immer `ZoomBox` nehmen.
 - Tippfläche mindestens 44 hoch. Jedes Symbol ohne Wort hat eine Beschreibung für Vorlese-Funktionen.
 
 **Einstellungen, immer in dieser Reihenfolge:** Appearance (Startansicht, Color accents, App icon), Inhalte der App, Reminders, Backup, Trash, About mit Version.
@@ -117,6 +118,9 @@ Geplant: Uhr, Taschenrechner, Abgleich (siehe 7).
 - Gesperrte Nummern stehen in der Sperrliste von Android (`BlockedNumberContract`). Phone und Messages benutzen dieselbe.
 - Eine Nachrichten-App muss `READ_CELL_BROADCASTS` anfordern, sonst hält Android 15 sie für unvollständig.
 - Die Zusammenfassung einer Meldungsgruppe erst mit der letzten Meldung löschen, sonst verschwinden alle anderen mit.
+- Klappt etwas im System nicht (SMS, MMS, Netz), immer den Grund in einfachen Worten anzeigen, nie nur „failed“.
+- MMS lassen sich im Emulator prüfen: `scripts/mmsc.py` in NFD-Messages ist ein kleines MMS-Zentrum.
+- Versionsname des Releases kommt aus der App, nie fest in `build.yml` eintragen.
 - Tempo: Zahlen und viele kleine Texte zeichnen statt einzeln setzen. Teures im Hintergrund rechnen. Nachbarseiten erst nach dem Start vorbereiten.
 
 **Bausteine in diesem Repo, unverändert übernehmen**
@@ -126,6 +130,7 @@ Geplant: Uhr, Taschenrechner, Abgleich (siehe 7).
 | `Theme.kt`, `res/font` | Farben, Schrift, Ecken |
 | `ui/Kit.kt` | Kopf, Leiste, Karten, Zeilen, Datum und Uhrzeit wählen, Auswahl, Farbfelder |
 | `ui/AppIcon.kt` | Icon-Farben und ihre Auswahl |
+| `ui/Zoom.kt` | Bilder und Videos groß: vergrößern, nach unten wischen schließt |
 | `ui/DragSelect.kt` | Auswählen durch Ziehen |
 | `ui/Dialogs.kt`, `ui/PasswordDialog.kt` | Name, Bestätigung, Passwort |
 | `data/Unlock.kt` | Fingerabdruck und PIN |
