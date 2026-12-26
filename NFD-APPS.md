@@ -13,8 +13,9 @@ Stand: Dezember 2026
 | NFD Notes | NFD-Notes | `com.xaytag.notes` | Notizen, Checklisten, Aufnahmen als eigene Einträge |
 | NFD Mail | NFD-Mail | `com.xaytag.mail` | einzige App mit Internet, eigenes Paket `com.xaytag.mail`, Schlüssel-Alias `nfdmail` |
 | NFD Calendar | NFD-Calendar | `com.xaytag.calendar` | Jahr, Monat, Tag, Liste, Aufgaben, Wochenzeiten |
+| NFD Phone | NFD-Phone | `com.xaytag.phone` | Telefon und Kontakte, eigener Anrufbildschirm, Kontakte bleiben im Speicher von Android |
 
-Geplant: NFD Phone (Telefon und Kontakte in einem), Uhr, Taschenrechner, Abgleich (siehe 7).
+Geplant: Uhr, Taschenrechner, Abgleich (siehe 7).
 
 ## 2. Grundsätze
 
@@ -109,7 +110,9 @@ Geplant: NFD Phone (Telefon und Kontakte in einem), Uhr, Taschenrechner, Abgleic
 - Kotlin, Jetpack Compose (BOM 2024.12.01), Gradle 8.11.1, JDK 17, SDK 35, ab Android 11. Möglichst keine weiteren Bibliotheken, nichts mit nativem Code.
 - Paket immer `com.xaytag.app`, nach außen zählt nur `id` in `app.properties`: `com.xaytag.<name>`.
 - `core/` ohne Android und mit Tests, `data/` für Speicher und System, `ui/` für Bildschirme.
-- Nur eine Activity: `AppActivity`.
+- Nur eine Activity: `AppActivity`. Ausnahme ist der Anrufbildschirm in NFD Phone, weil er über dem Sperrbildschirm liegt und nicht von außen startbar sein darf.
+- Was etwas auslöst (anrufen, löschen), geht nie über die von außen erreichbare `AppActivity`, sondern über einen nicht exportierten Empfänger.
+- Kommt in einer Liste oben etwas dazu, muss sie mitscrollen, wenn man oben steht. `LazyColumn` tut das von selbst nicht.
 - Tempo: Zahlen und viele kleine Texte zeichnen statt einzeln setzen. Teures im Hintergrund rechnen. Nachbarseiten erst nach dem Start vorbereiten.
 
 **Bausteine in diesem Repo, unverändert übernehmen**
