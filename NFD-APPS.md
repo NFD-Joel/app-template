@@ -67,6 +67,7 @@ Geplant: Taschenrechner, Abgleich (siehe 7).
 - **Zurück-Taste** führt immer einen Schritt zurück: erst Auswahl, dann Unterseite, dann App. Halb Eingegebenes geht nie still verloren.
 - **Gesten** sind Abkürzungen. Alles muss auch ohne sie erreichbar sein.
 - **Bild oder Video groß:** nach unten wischen schließt, das Bild folgt dabei dem Finger. Zwei Finger und Doppeltippen vergrößern, auch bei Videos. Seitlich wischen blättert. Vergrößert verschiebt ein Finger nur. Dafür immer `ZoomBox` nehmen.
+- **Datum wählen:** immer `PickDate`. Ein anderes Jahr behält Tag und Monat.
 - Tippfläche mindestens 44 hoch. Jedes Symbol ohne Wort hat eine Beschreibung für Vorlese-Funktionen.
 
 **Einstellungen, immer in dieser Reihenfolge:** Appearance (Startansicht, Color accents, App icon), Inhalte der App, Reminders, Backup, Trash, About mit Version.
