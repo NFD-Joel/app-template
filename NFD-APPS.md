@@ -11,11 +11,12 @@ Stand: Dezember 2026
 |---|---|---|---|
 | NFD Files + Gallery | NFD-Files-Gallery | `com.xaytag.files` | zwei Icons in einer App, ohne Internet, Tresor, versteckter Ordner |
 | NFD Notes | NFD-Notes | `com.xaytag.notes` | Notizen, Checklisten, Aufnahmen als eigene Einträge |
-| NFD Mail | NFD-Mail | `com.xaytag.mail` | einzige App mit Internet, eigenes Paket `com.xaytag.mail`, Schlüssel-Alias `nfdmail` |
+| NFD Mail | NFD-Mail | `com.xaytag.mail` | Internet, eigenes Paket `com.xaytag.mail`, Schlüssel-Alias `nfdmail` |
 | NFD Calendar | NFD-Calendar | `com.xaytag.calendar` | Jahr, Monat, Tag, Liste, Aufgaben, Wochenzeiten |
 | NFD Phone | NFD-Phone | `com.xaytag.phone` | Telefon und Kontakte, eigener Anrufbildschirm, Kontakte bleiben im Speicher von Android |
 | NFD Messages | NFD-Messages | `com.xaytag.messages` | SMS und MMS, Codes und Firmen getrennt, Nachrichten bleiben im Speicher von Android |
 | NFD Clock | NFD-Clock | `com.xaytag.clock` | Wecker, Timer, Stoppuhr, Weltuhr, klingelt auch vor dem ersten Entsperren |
+| NFD Calculator | NFD-Calculator | `com.xaytag.calculator` | Rechner, umstellbare Formeln, Währungen. Internet nur für die Kurse |
 
 Geplant: Taschenrechner, Abgleich (siehe 7).
 
@@ -24,7 +25,7 @@ Geplant: Taschenrechner, Abgleich (siehe 7).
 - Läuft auf GrapheneOS ohne Einschränkung, keine Google-Dienste, kein Firebase, keine Play Services.
 - Jede App hat ein eigenes öffentliches Repo und kommt über Obtainium.
 - Funktioniert vollständig ohne Server und ohne Konto. Abgleich ist immer nur ein Zusatz.
-- Internet nur für Mail und für den Abgleich mit dem eigenen Server. Sonst fehlt die Berechtigung ganz, und in den Einstellungen steht „No internet, no Google services.“
+- Internet nur für Mail, für die Wechselkurse in Calculator und für den Abgleich mit dem eigenen Server. Sonst fehlt die Berechtigung ganz, und in den Einstellungen steht „No internet, no Google services.“
 - Berechtigungen erst fragen, wenn man die Funktion benutzt. Ein Nein darf nichts kaputt machen.
 - Oberfläche auf Englisch, einfache Wörter, keine Fachbegriffe. Code-Kommentare auf Deutsch.
 - Die App muss schnell bleiben. Vor jedem Release mit vielen Einträgen messen.
@@ -145,6 +146,14 @@ Geplant: Taschenrechner, Abgleich (siehe 7).
 | `core/Sealed.kt` | Verschlüsselung in der Sicherung |
 
 Verbessert man einen Baustein in einer App, kommt die Änderung auch hierher.
+
+### Zahlen eingeben
+
+- Zahlen kommen über eigene Tasten (`ui/Keypad.kt` in NFD-Calculator), nicht über die Systemtastatur. Dann ist nie unklar, ob 7.000 sieben oder siebentausend heißt. Wo doch ein Textfeld nötig ist, liest `typed()` nach der Einstellung und zeigt darunter, was es verstanden hat.
+- Gerechnet wird mit `BigDecimal`, nicht mit `Double`. Gespeichert wird immer mit Punkt, erst die Anzeige setzt Komma und Tausender.
+- `Split` legt die Tasten hochkant nach unten und quer nach rechts.
+- Kommt oben in einer Liste etwas dazu (Rückgängig, Favorit), nach oben scrollen, sonst bleibt es über dem Rand versteckt.
+- Im Test erst nach der Beschreibung und dann nach dem Text suchen, sonst trifft „1“ den Wert statt der Taste. Vor dem Suchen `uiAutomation.clearCache()`.
 
 ## 11. Nie ändern
 
