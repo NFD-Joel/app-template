@@ -15,8 +15,9 @@ Stand: Dezember 2026
 | NFD Calendar | NFD-Calendar | `com.xaytag.calendar` | Jahr, Monat, Tag, Liste, Aufgaben, Wochenzeiten |
 | NFD Phone | NFD-Phone | `com.xaytag.phone` | Telefon und Kontakte, eigener Anrufbildschirm, Kontakte bleiben im Speicher von Android |
 | NFD Messages | NFD-Messages | `com.xaytag.messages` | SMS und MMS, Codes und Firmen getrennt, Nachrichten bleiben im Speicher von Android |
+| NFD Clock | NFD-Clock | `com.xaytag.clock` | Wecker, Timer, Stoppuhr, Weltuhr, klingelt auch vor dem ersten Entsperren |
 
-Geplant: Uhr, Taschenrechner, Abgleich (siehe 7).
+Geplant: Taschenrechner, Abgleich (siehe 7).
 
 ## 2. Grundsätze
 
@@ -105,6 +106,8 @@ Geplant: Uhr, Taschenrechner, Abgleich (siehe 7).
 
 - Es ist immer nur ein Wecker gestellt, für die nächste Erinnerung. `USE_EXACT_ALARM`, ohne Google.
 - Nach Neustart, Update, Uhr- und Zeitzonenwechsel neu stellen. Verpasstes nachholen.
+- Was nachts klingeln muss, funktioniert auch nach einem Neustart vor dem Entsperren: Daten im `createDeviceProtectedStorageContext()`, `directBootAware`, `LOCKED_BOOT_COMPLETED`. GrapheneOS startet von selbst neu. `scripts/device-test.sh` in NFD-Clock prüft das mit PIN und echtem Neustart.
+- Wecker mit `setAlarmClock` und einem Vordergrunddienst vom Typ `systemExempted`. Ist der Weckbildschirm offen, wechselt die Meldung auf einen leisen Kanal, sonst verdeckt sie ihn.
 - Benachrichtigung mit „Done“ und „In 10 minutes“, auf dem Sperrbildschirm ohne Inhalt.
 
 ## 10. Technik
@@ -118,6 +121,9 @@ Geplant: Uhr, Taschenrechner, Abgleich (siehe 7).
 - Gesperrte Nummern stehen in der Sperrliste von Android (`BlockedNumberContract`). Phone und Messages benutzen dieselbe.
 - Eine Nachrichten-App muss `READ_CELL_BROADCASTS` anfordern, sonst hält Android 15 sie für unvollständig.
 - Die Zusammenfassung einer Meldungsgruppe erst mit der letzten Meldung löschen, sonst verschwinden alle anderen mit.
+- Brauchen NFD-Apps Daten voneinander: `ContentProvider` mit eigener Berechtigung vom Typ `dangerous`, damit Android den Nutzer fragt, und nur das Nötigste herausgeben. Vorbild: `DaysProvider` in NFD Calendar. Beide Seiten brauchen `<queries>`.
+- Eigene Klänge erzeugt `scripts/tones.py` in NFD-Clock, damit keine fremden Rechte im Spiel sind.
+- In Tests Textfelder über `EditText` suchen, sonst trifft man den Platzhalter. Bilder von Fehlern sofort machen, nach dem Test ist schon aufgeräumt.
 - Klappt etwas im System nicht (SMS, MMS, Netz), immer den Grund in einfachen Worten anzeigen, nie nur „failed“.
 - MMS lassen sich im Emulator prüfen: `scripts/mmsc.py` in NFD-Messages ist ein kleines MMS-Zentrum.
 - Versionsname des Releases kommt aus der App, nie fest in `build.yml` eintragen.
