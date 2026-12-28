@@ -17,6 +17,7 @@ Stand: Dezember 2026
 | NFD Messages | NFD-Messages | `com.xaytag.messages` | SMS und MMS, Codes und Firmen getrennt, Nachrichten bleiben im Speicher von Android |
 | NFD Clock | NFD-Clock | `com.xaytag.clock` | Wecker, Timer, Stoppuhr, Weltuhr, klingelt auch vor dem ersten Entsperren |
 | NFD Calculator | NFD-Calculator | `com.xaytag.calculator` | Rechner, umstellbare Formeln, Währungen. Internet nur für die Kurse |
+| NFD Budget | NFD-Budget | `com.xaytag.budget` | Ausgaben, Kassenbons lesen, WG-Abrechnung, Fixkosten, Sparziele. Ohne Internet |
 
 Geplant: Taschenrechner, Abgleich (siehe 7).
 
@@ -154,6 +155,19 @@ Verbessert man einen Baustein in einer App, kommt die Änderung auch hierher.
 - `Split` legt die Tasten hochkant nach unten und quer nach rechts.
 - Kommt oben in einer Liste etwas dazu (Rückgängig, Favorit), nach oben scrollen, sonst bleibt es über dem Rand versteckt.
 - Im Test erst nach der Beschreibung und dann nach dem Text suchen, sonst trifft „1“ den Wert statt der Taste. Vor dem Suchen `uiAutomation.clearCache()`.
+
+### Text aus Fotos lesen
+
+- `core/Scan.kt` in NFD-Budget sucht den Zettel, nimmt Schatten weg und dreht ihn gerade, `data/Reader.kt` liest ihn mit Tesseract, `core/Receipt.kt` macht Posten daraus. Alles auf dem Handy. Die Summe der Posten wird immer mit dem Total verglichen und eine Abweichung gezeigt.
+- Tesseract kommt über JitPack, das Repository ist in `settings.gradle.kts` nur für diese Gruppe erlaubt. Die Sprachdatei liegt unkomprimiert in `assets`.
+- Fotos macht die Kamera-App des Nutzers (`ACTION_IMAGE_CAPTURE`), dann braucht die App keine Kameraberechtigung.
+
+### Weitere Regeln
+
+- **Nie echte Daten des Nutzers in ein Repo**, auch nicht in Tests: keine Rechnungen, Nummern, Namen, Orte oder Beträge. Die Repos sind öffentlich.
+- Seiten ohne Leiste unten brauchen `navigationBarsPadding`, sonst liegt die letzte Tastenreihe unter den Android-Knöpfen.
+- Meldungen dürfen Tasten nicht verdecken: beim Eintragen oben zeigen, beim Öffnen einer Eingabe alte wegnehmen.
+- Ein Dialog, der sich vor dem Speichern schließt, setzt oft den Wert zurück, den das Speichern noch braucht. Erst merken, dann schließen.
 
 ## 11. Nie ändern
 
