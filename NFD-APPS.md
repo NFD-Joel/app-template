@@ -18,6 +18,7 @@ Stand: Dezember 2026
 | NFD Clock | NFD-Clock | `com.xaytag.clock` | Wecker, Timer, Stoppuhr, Weltuhr, klingelt auch vor dem ersten Entsperren |
 | NFD Calculator | NFD-Calculator | `com.xaytag.calculator` | Rechner, umstellbare Formeln, Währungen. Internet nur für die Kurse |
 | NFD Budget | NFD-Budget | `com.xaytag.budget` | Ausgaben, Kassenbons lesen, WG-Abrechnung, Fixkosten, Sparziele. Ohne Internet |
+| NFD Voice | NFD-Voice | `com.xaytag.voice` | Sprache zu Text auf dem Handy (Whisper), Tastatur zum Einsprechen, Audiodateien lesen, Dienst für die anderen Apps. Ohne Internet |
 
 Geplant: Taschenrechner, Abgleich (siehe 7).
 
@@ -161,6 +162,14 @@ Verbessert man einen Baustein in einer App, kommt die Änderung auch hierher.
 - `core/Scan.kt` in NFD-Budget sucht den Zettel, nimmt Schatten weg und dreht ihn gerade, `data/Reader.kt` liest ihn mit Tesseract, `core/Receipt.kt` macht Posten daraus. Alles auf dem Handy. Die Summe der Posten wird immer mit dem Total verglichen und eine Abweichung gezeigt.
 - Tesseract kommt über JitPack, das Repository ist in `settings.gradle.kts` nur für diese Gruppe erlaubt. Die Sprachdatei liegt unkomprimiert in `assets`.
 - Fotos macht die Kamera-App des Nutzers (`ACTION_IMAGE_CAPTURE`), dann braucht die App keine Kameraberechtigung.
+
+### Sprache
+
+- Nur NFD Voice braucht das Mikrofon. Andere Apps starten `com.xaytag.voice.LISTEN` (Paket `com.xaytag.voice`) für ein Ergebnis, mit `title` und `words`, und brauchen dafür nur `<queries>`. Fehlt NFD Voice, erklärt die App das und funktioniert sonst ganz normal.
+- `words` sind Beispiele, was gesagt werden könnte, am besten im gewünschten Format ("10.000 peaje."). Sie verbessern Zahlen und Wörter deutlich.
+- Zurück kommt JSON: je Sprechpause ein Stück mit Lesarten. Welche passt, entscheidet die App mit ihrem eigenen Wissen, Vorbild ist `core/Spoken.kt` in NFD-Budget.
+- Vor dem Speichern immer zeigen, was verstanden wurde, und unsichere Stellen markieren.
+- Das Modell (rund 360 MB) lädt `scripts/model.sh` beim Bauen mit Prüfsumme, es liegt nie in Git. In Tests nur künstliche Stimmen, nie Aufnahmen von echten Menschen.
 
 ### Weitere Regeln
 

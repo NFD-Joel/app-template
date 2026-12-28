@@ -33,7 +33,7 @@ class DeviceTest {
     }
     private fun shot(name: String) { device.waitForIdle(); Thread.sleep(600); device.takeScreenshot(File(shots, "$name.png")) }
     private fun obj(text: String): UiObject2 {
-        repeat(40) { (device.findObject(By.text(text)) ?: device.findObject(By.desc(text)))?.let { return it }; Thread.sleep(200) }
+        repeat(40) { (device.findObject(By.text(text)) ?: device.findObject(By.desc(text)))?.let { return it }; /* Der Startbildschirm des Emulators hängt manchmal */ device.findObject(By.pkg("android").text("Wait"))?.click(); Thread.sleep(200) }
         throw AssertionError("'$text' nicht gefunden")
     }
 
