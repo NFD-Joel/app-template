@@ -168,6 +168,8 @@ Verbessert man einen Baustein in einer App, kommt die Änderung auch hierher.
 - Nur NFD Voice braucht das Mikrofon. Andere Apps starten `com.xaytag.voice.LISTEN` (Paket `com.xaytag.voice`) für ein Ergebnis, mit `title` und `words`, und brauchen dafür nur `<queries>`. Fehlt NFD Voice, erklärt die App das und funktioniert sonst ganz normal.
 - `words` sind Beispiele, was gesagt werden könnte, am besten im gewünschten Format ("10.000 peaje."). Sie verbessern Zahlen und Wörter deutlich.
 - Zurück kommt JSON: je Sprechpause ein Stück mit Lesarten. Welche passt, entscheidet die App mit ihrem eigenen Wissen, Vorbild ist `core/Spoken.kt` in NFD-Budget.
+- **Klaus** (`core/Klaus.kt`, `data/Hand.kt` in NFD-Voice) versteht ganze Aufträge und übergibt sie: Kalender `ACTION_INSERT` (dazu `com.xaytag.TASK`, `com.xaytag.REMIND`), Notizen `ACTION_SEND` mit `- [ ]`-Zeilen (dazu `com.xaytag.notes.APPEND`), Uhr `SET_ALARM` und `SET_TIMER`, Budget `com.xaytag.budget.HEARD`. Eine neue App bekommt so einen Eingang, wenn sie etwas zum Eintragen hat.
+- Ein Eingang öffnet immer nur die ausgefüllte Ansicht. Er speichert nie selbst, denn jede fremde App könnte ihn aufrufen. Angefangene Eingaben des Nutzers bleiben unangetastet.
 - Vor dem Speichern immer zeigen, was verstanden wurde, und unsichere Stellen markieren.
 - Das Modell (rund 360 MB) lädt `scripts/model.sh` beim Bauen mit Prüfsumme, es liegt nie in Git. In Tests nur künstliche Stimmen, nie Aufnahmen von echten Menschen.
 
