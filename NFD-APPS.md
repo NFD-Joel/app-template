@@ -19,7 +19,7 @@ Stand: Dezember 2026
 | NFD Calculator | NFD-Calculator | `com.xaytag.calculator` | Rechner, umstellbare Formeln, Währungen. Internet nur für die Kurse |
 | NFD Budget | NFD-Budget | `com.xaytag.budget` | Ausgaben, Kassenbons lesen, WG-Abrechnung, Fixkosten, Sparziele. Ohne Internet |
 | NFD Voice | NFD-Voice | `com.xaytag.voice` | Sprache zu Text auf dem Handy (Whisper), Tastatur zum Einsprechen, Audiodateien lesen, Dienst für die anderen Apps. Ohne Internet |
-| NFD Weather | NFD-Weather | `com.xaytag.weather` | Vorhersage von Open-Meteo ohne Konto, Meldung vor Gewitter und Regen, zwei Widgets |
+| NFD Weather | NFD-Weather | `com.xaytag.weather` | Vorhersage von Open-Meteo ohne Konto, Meldung vor Gewitter und Regen, Regenradar, zwei Widgets |
 
 Geplant: Abgleich (siehe 7).
 
@@ -183,6 +183,8 @@ Verbessert man einen Baustein in einer App, kommt die Änderung auch hierher.
 - Vorbild ist NFD Weather. Regelmäßig geladen wird nur mit `JobScheduler`, und nur, wenn es jemand braucht (Warnung an, Widget liegt). Was zu einer Uhrzeit melden soll, stellt aus den gespeicherten Daten einen Wecker (`setAndAllowWhileIdle`) und braucht dann kein Netz.
 - Der letzte Stand bleibt immer sichtbar, mit Uhrzeit. Fehler in einfachen Worten, mit "Try again".
 - Standort nur mit `ACCESS_COARSE_LOCATION`, nur bei offener App, direkt über `LocationManager`, gerundet gesendet. Kein `Geocoder`, der fragt auf anderen Handys bei Google.
+- Karte ohne Kartendienst: `core/Atlas.kt`, `ui/RadarTab.kt` und `scripts/map.py` in NFD Weather zeichnen Küsten, Grenzen, Flüsse und 7000 Orte aus einer 1,4 MB großen Datei (Natural Earth, gemeinfrei). Reicht für Regionen, nicht für Straßen.
+- Fremde Dienste sparsam fragen: Bilder auf dem Handy behalten, unter der erlaubten Zahl pro Minute bleiben, Adressen aus Antworten prüfen. Fehlen Daten, das klar sagen und nie wie "alles gut" aussehen lassen.
 - Tests bekommen erfundene Daten aus `src/shared` und eine feste Uhr (`store.clock`), dann sehen die Bilder immer gleich aus.
 
 ### Weitere Regeln
