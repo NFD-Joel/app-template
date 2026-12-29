@@ -19,15 +19,16 @@ Stand: Dezember 2026
 | NFD Calculator | NFD-Calculator | `com.xaytag.calculator` | Rechner, umstellbare Formeln, Währungen. Internet nur für die Kurse |
 | NFD Budget | NFD-Budget | `com.xaytag.budget` | Ausgaben, Kassenbons lesen, WG-Abrechnung, Fixkosten, Sparziele. Ohne Internet |
 | NFD Voice | NFD-Voice | `com.xaytag.voice` | Sprache zu Text auf dem Handy (Whisper), Tastatur zum Einsprechen, Audiodateien lesen, Dienst für die anderen Apps. Ohne Internet |
+| NFD Weather | NFD-Weather | `com.xaytag.weather` | Vorhersage von Open-Meteo ohne Konto, Meldung vor Gewitter und Regen, zwei Widgets |
 
-Geplant: Taschenrechner, Abgleich (siehe 7).
+Geplant: Abgleich (siehe 7).
 
 ## 2. Grundsätze
 
 - Läuft auf GrapheneOS ohne Einschränkung, keine Google-Dienste, kein Firebase, keine Play Services.
 - Jede App hat ein eigenes öffentliches Repo und kommt über Obtainium.
 - Funktioniert vollständig ohne Server und ohne Konto. Abgleich ist immer nur ein Zusatz.
-- Internet nur für Mail, für die Wechselkurse in Calculator und für den Abgleich mit dem eigenen Server. Sonst fehlt die Berechtigung ganz, und in den Einstellungen steht „No internet, no Google services.“
+- Internet nur für Mail, für die Wechselkurse in Calculator, für die Vorhersage in Weather und für den Abgleich mit dem eigenen Server. Sonst fehlt die Berechtigung ganz, und in den Einstellungen steht „No internet, no Google services.“
 - Berechtigungen erst fragen, wenn man die Funktion benutzt. Ein Nein darf nichts kaputt machen.
 - Oberfläche auf Englisch, einfache Wörter, keine Fachbegriffe. Code-Kommentare auf Deutsch.
 - Die App muss schnell bleiben. Vor jedem Release mit vielen Einträgen messen.
@@ -176,6 +177,13 @@ Verbessert man einen Baustein in einer App, kommt die Änderung auch hierher.
 - Angefangene Eingaben des Nutzers bleiben unangetastet.
 - Vor dem Speichern immer zeigen, was verstanden wurde, und unsichere Stellen markieren.
 - Das Modell (rund 360 MB) lädt `scripts/model.sh` beim Bauen mit Prüfsumme, es liegt nie in Git. In Tests nur künstliche Stimmen, nie Aufnahmen von echten Menschen.
+
+### Daten aus dem Internet
+
+- Vorbild ist NFD Weather. Regelmäßig geladen wird nur mit `JobScheduler`, und nur, wenn es jemand braucht (Warnung an, Widget liegt). Was zu einer Uhrzeit melden soll, stellt aus den gespeicherten Daten einen Wecker (`setAndAllowWhileIdle`) und braucht dann kein Netz.
+- Der letzte Stand bleibt immer sichtbar, mit Uhrzeit. Fehler in einfachen Worten, mit "Try again".
+- Standort nur mit `ACCESS_COARSE_LOCATION`, nur bei offener App, direkt über `LocationManager`, gerundet gesendet. Kein `Geocoder`, der fragt auf anderen Handys bei Google.
+- Tests bekommen erfundene Daten aus `src/shared` und eine feste Uhr (`store.clock`), dann sehen die Bilder immer gleich aus.
 
 ### Weitere Regeln
 

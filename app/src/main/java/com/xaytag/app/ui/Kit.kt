@@ -65,7 +65,7 @@ fun RowScope.Action(icon: Int, name: String, color: Color = MaterialTheme.colorS
     Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).clickable(onClick = onClick).semantics { if (on != null) selected = on }.padding(vertical = 9.dp), horizontalAlignment = Alignment.CenterHorizontally,
 ) {
     Icon(painterResource(icon), null, tint = color)
-    Text(name, Modifier.padding(top = 3.dp), color = color, style = MaterialTheme.typography.labelMedium, maxLines = 1)
+    Text(name, Modifier.padding(top = 3.dp), color = color, style = MaterialTheme.typography.labelMedium, maxLines = 1, softWrap = false)
 }
 
 @Composable
