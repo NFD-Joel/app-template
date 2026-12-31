@@ -187,6 +187,11 @@ Verbessert man einen Baustein in einer App, kommt die Änderung auch hierher.
 - Fremde Dienste sparsam fragen: Bilder auf dem Handy behalten, unter der erlaubten Zahl pro Minute bleiben, Adressen aus Antworten prüfen. Fehlen Daten, das klar sagen und nie wie "alles gut" aussehen lassen.
 - Tests bekommen erfundene Daten aus `src/shared` und eine feste Uhr (`store.clock`), dann sehen die Bilder immer gleich aus.
 
+### Fremde Dokumente anzeigen
+
+- Vorbild ist der Word-Viewer in NFD Files (`core/Word.kt`, `viewer/WordViewer.kt`): Der Kern liest die Datei und macht daraus eine einfache Seite, ein `WebView` zeigt sie. Ohne Skript, ohne Netz, ohne Dateizugriff, Bilder nur aus dem Dokument. Alles aus der Datei wird geprüft oder maskiert, Größen sind begrenzt, und der Test füttert absichtlich beschädigte Dateien.
+- Was nicht gezeigt werden kann, steht als Hinweis über dem Dokument.
+
 ### Weitere Regeln
 
 - **Nie echte Daten des Nutzers in ein Repo**, auch nicht in Tests: keine Rechnungen, Nummern, Namen, Orte oder Beträge. Die Repos sind öffentlich.
